@@ -168,7 +168,7 @@ ORDER BY 1
 SELECT 
        year,
        month,
-    avg_sale
+    total_sale
 FROM 
 (    
 SELECT 
