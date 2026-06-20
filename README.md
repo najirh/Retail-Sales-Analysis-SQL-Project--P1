@@ -186,7 +186,31 @@ SELECT
 FROM hourly_sale
 GROUP BY shift
 ```
-
+11. **Write a SQL query to create Highest Revenue Category**:
+```sql
+select
+			category,
+			 Revenue
+		from 
+			(select category,
+		 	sum(total_sale) as Revenue,
+		 	rank() over(order by sum(total_sale) desc) as rank
+			from retail_sales
+			group by 1 ) as Highest_revenue_Category
+		 WHERE rank=1;
+```
+12. **Write a SQL query to create Customer Age Group Analysis**:
+```sql
+ select
+ 	count(*) as No_of_customers ,
+		 case
+		 when age<20  then 'Teen'
+		 when age between 20 and 40 then 'Adult'
+		 else 'Senior'
+		 end as age_group
+	 from retail_sales
+	 group by age_group
+```
 ## Findings
 
 - **Customer Demographics**: The dataset includes customers from various age groups, with sales distributed across different categories such as Clothing and Beauty.
